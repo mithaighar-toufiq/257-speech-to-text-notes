@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>257 Speech to Text Notes - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="10" y="4" width="44" height="56" rx="5" fill="#1d3a6e"/><rect x="16" y="10" width="32" height="44" rx="3" fill="#f7f3e8"/><path d="M21 20 h22 M21 27 h22 M21 34 h15" stroke="#8aa3c7" stroke-width="3" stroke-linecap="round"/><path d="M38 44 a5 5 0 0 1 10 0 v3 a5 5 0 0 1 -10 0 Z" fill="#c0392b"/><path d="M43 52 v4" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 257 - AI</p>
+    <h1>Speech to Text Notes</h1>
+    <p class="sub">Dictate notes with your voice where the browser supports it, or type them. Search, pin, edit and export everything - notes never leave this device.</p>
+  </div>
+</header>
+
+<div class="honest" role="note">
+  <strong>Honest label:</strong> speech recognition here is the browser Web Speech API, not a model in this page and not cloud AI from this project. Support varies: Chrome and Edge usually support it, Firefox generally does not, and Safari support is partial. In Chrome, recognition audio is sent to Google servers and needs internet, so dictation there is not offline. Microphone access also usually needs https or localhost. Typing, search and export work everywhere, fully offline.
+</div>
+
+<main>
+  <section class="card editorCard">
+    <h2 id="editorTitle">New note</h2>
+    <p id="supportText" class="support"></p>
+    <label class="field">Title
+      <input id="noteTitle" type="text" placeholder="Give the note a title" maxlength="120">
+    </label>
+    <label class="field">Note text
+      <textarea id="noteBody" rows="7" placeholder="Type here, or press Start dictation and speak. Dictated words are added at the end." maxlength="10000"></textarea>
+    </label>
+    <p id="interimText" class="interim" aria-live="polite"></p>
+    <div class="dictateRow">
+      <button type="button" id="btnDictate" class="micBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11 a7 7 0 0 0 14 0 M12 18 v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="dictateLabel">Start dictation</span>
+      </button>
+      <label>Language
+        <select id="langSelect">
+          <option value="en-IN" selected>English (India)</option>
+          <option value="en-US">English (US)</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="ur-PK">Urdu</option>
+          <option value="te-IN">Telugu</option>
+          <option value="ml-IN">Malayalam</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="chkContinuous" checked> Keep listening (continuous)</label>
+    </div>
+    <p id="statusText" class="status" aria-live="polite"></p>
+    <p class="counts"><span id="draftWords">0 words</span> - <span id="draftChars">0 characters</span></p>
+    <div class="row">
+      <button type="button" id="btnSave">Save note</button>
+      <button type="button" id="btnNew" class="ghost">Clear editor</button>
+      <button type="button" id="btnCancelEdit" class="ghost" hidden>Cancel editing</button>
+    </div>
+  </section>
+
+  <section class="card listCard">
+    <h2>Saved notes</h2>
+    <div class="stats">
+      <div><strong id="statNotes">0</strong><span>notes</span></div>
+      <div><strong id="statWords">0</strong><span>total words</span></div>
+      <div><strong id="statPinned">0</strong><span>pinned</span></div>
+    </div>
+    <div class="controls">
+      <label>Search <input id="searchInput" type="search" placeholder="Search title or text"></label>
+      <label>Sort
+        <select id="sortSelect">
+          <option value="newest" selected>Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="title">Title A to Z</option>
+          <option value="words">Most words</option>
+        </select>
+      </label>
+    </div>
+    <div id="notesList" class="notes"></div>
+    <p id="notesEmpty" class="hint">No notes yet. Write or dictate your first note above.</p>
+    <p id="noMatch" class="hint" hidden>No notes match your search.</p>
+    <div class="row">
+      <button type="button" id="btnExportAll" class="ghost">Export all as text</button>
+      <button type="button" id="btnExportJson" class="ghost">Export all as JSON</button>
+      <label class="importLabel">Import JSON
+        <input id="importFile" type="file" accept=".json,application/json">
+      </label>
+    </div>
+    <p id="importMsg" class="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
